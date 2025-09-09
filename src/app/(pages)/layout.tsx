@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react";
@@ -11,9 +12,9 @@ import {
   Smile,
   Trophy,
   Library,
-  Bot,
   Users,
   Briefcase,
+  ChevronLeft
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -26,12 +27,12 @@ import {
   SidebarInset,
   SidebarTrigger,
   SidebarFooter,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/lib/types";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { PanicButton } from "@/components/panic-button";
-import { Button } from "@/components/ui/button";
 
 const navItems: NavItem[] = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -45,6 +46,39 @@ const navItems: NavItem[] = [
   { title: "Resources", href: "/resources", icon: Library },
 ];
 
+const AppLogo = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8 text-primary">
+        <path d="M3.5 11.5a8.5 8.5 0 0 1 17 0" />
+        <path d="M3.5 11.5V18a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6.5" />
+        <path d="M12 2v2" />
+        <path d="M12 11.5v-2a2.5 2.5 0 0 1 5 0v2" />
+        <path d="M12 11.5v-2a2.5 2.5 0 0 0-5 0v2" />
+        <path d="M8 9.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z" />
+        <path d="M17 9.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z" />
+        <path d="M12 14v4" />
+        <path d="M10 16h4" />
+        <path d="M12 4a2.5 2.5 0 0 1-2.5 2.5" />
+        <path d="M12 4a2.5 2.5 0 0 0 2.5 2.5" />
+    </svg>
+)
+
+const SidebarCollapseButton = () => {
+    const { state, toggleSidebar } = useSidebar();
+    
+    if (state === 'expanded') {
+        return (
+            <button 
+                onClick={toggleSidebar}
+                className="absolute -right-3 top-1/2 -translate-y-1/2 bg-background border rounded-full p-0.5"
+            >
+                <ChevronLeft className="w-4 h-4"/>
+            </button>
+        )
+    }
+
+    return null
+}
+
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
@@ -53,7 +87,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <Sidebar>
         <SidebarHeader>
           <Link href="/dashboard" className="flex items-center gap-2">
-            <Bot className="h-8 w-8 text-primary" />
+            <AppLogo />
             <span className="text-lg font-semibold font-headline">MindMitra</span>
           </Link>
         </SidebarHeader>
@@ -77,6 +111,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarFooter>
           <p className="text-xs text-muted-foreground px-2">Your companion for mental wellness.</p>
         </SidebarFooter>
+        <SidebarCollapseButton />
       </Sidebar>
       <SidebarInset>
         <header className="flex h-14 items-center justify-between border-b bg-background/95 px-4 backdrop-blur-sm sm:px-6">
