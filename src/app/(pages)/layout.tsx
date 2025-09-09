@@ -3,7 +3,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   BookText,
   LayoutDashboard,
@@ -33,6 +33,7 @@ import type { NavItem } from "@/lib/types";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { PanicButton } from "@/components/panic-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 const navItems: NavItem[] = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -63,6 +64,12 @@ const AppLogo = () => (
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    localStorage.removeItem('userRole');
+    router.push('/login');
+  }
 
   return (
     <SidebarProvider>
@@ -114,6 +121,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                         <span className="text-xs text-muted-foreground">user@email.com</span>
                     </div>
                  </div>
+             </SidebarMenuItem>
+              <SidebarMenuItem>
+                <Button variant="outline" size="sm" className="w-full" onClick={handleLogout}>
+                    Logout
+                </Button>
              </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
