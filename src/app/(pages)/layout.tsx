@@ -14,7 +14,6 @@ import {
   Library,
   Users,
   Briefcase,
-  ChevronLeft,
   Settings,
 } from "lucide-react";
 import {
@@ -28,7 +27,6 @@ import {
   SidebarInset,
   SidebarTrigger,
   SidebarFooter,
-  useSidebar,
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/lib/types";
@@ -62,24 +60,6 @@ const AppLogo = () => (
        <path d="M12 6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2" />
     </svg>
 )
-
-const SidebarCollapseButton = () => {
-    const { state, toggleSidebar } = useSidebar();
-    
-    if (state === 'expanded') {
-        return (
-            <button 
-                onClick={toggleSidebar}
-                className="absolute -right-3 top-8 bg-background border rounded-full p-0.5 z-20 text-foreground transition-colors hover:bg-muted"
-            >
-                <ChevronLeft className="w-4 h-4"/>
-                <span className="sr-only">Collapse Sidebar</span>
-            </button>
-        )
-    }
-
-    return null
-}
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -137,12 +117,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
              </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
-        <SidebarCollapseButton />
       </Sidebar>
       <SidebarInset>
         <header className="flex h-16 items-center justify-between border-b bg-background/50 backdrop-blur-sm px-4 sm:px-6">
           <div className="flex items-center gap-2">
-            <SidebarTrigger className="md:hidden" />
+            <SidebarTrigger />
             <h1 className="text-xl font-semibold font-headline">
               {navItems.find((item) => item.href === pathname)?.title || "MindMitra"}
             </h1>
