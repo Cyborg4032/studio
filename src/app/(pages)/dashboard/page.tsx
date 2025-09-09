@@ -13,12 +13,12 @@ import Image from "next/image";
 export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-8">
-      <div className="relative w-full rounded-lg bg-primary/10 p-8 flex flex-col md:flex-row items-center justify-between overflow-hidden">
+      <div className="relative w-full rounded-lg bg-primary/20 dark:bg-primary/10 p-8 flex flex-col md:flex-row items-center justify-between overflow-hidden">
         <div className="space-y-4 z-10">
           <h1 className="text-3xl md:text-4xl font-bold font-headline text-primary-foreground/90">
             Welcome to MindMitra
           </h1>
-          <p className="text-lg text-primary-foreground/80 max-w-lg">
+          <p className="text-lg text-foreground/80 max-w-lg">
             Your personal space for mental wellness. Track, reflect, and grow at your own pace.
           </p>
         </div>
@@ -28,7 +28,7 @@ export default function DashboardPage() {
           data-ai-hint="calm abstract"
           width={250}
           height={250}
-          className="rounded-full object-cover aspect-square mt-6 md:mt-0 md:absolute md:right-8 md:top-1/2 md:-translate-y-1/2 opacity-70"
+          className="rounded-full object-cover aspect-square mt-6 md:mt-0 md:absolute md:right-8 md:top-1/2 md:-translate-y-1/2 opacity-30 dark:opacity-20"
         />
       </div>
 
