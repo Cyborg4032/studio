@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from "lucide-react";
 
 export type NavItem = {
@@ -45,4 +46,13 @@ export type Professional = {
   specialties: string[];
   bio: string;
   imageUrl: string;
+};
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  avatarUrl: string;
+  joinDate: string;
+  status: 'Active' | 'Suspended';
 };

@@ -82,7 +82,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <SidebarMenuItem key={item.href}>
                 <Link href={item.href} legacyBehavior passHref>
                   <SidebarMenuButton
-                    isActive={pathname === item.href}
+                    isActive={pathname.startsWith(item.href)}
                     tooltip={item.title}
                   >
                     <item.icon />
@@ -130,7 +130,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-2">
             <SidebarTrigger className="md:hidden" />
             <h1 className="text-xl font-semibold font-headline">
-              {navItems.find((item) => item.href === pathname)?.title || "Admin"}
+              {navItems.find((item) => pathname.startsWith(item.href))?.title || "Admin"}
             </h1>
           </div>
           <div className="flex items-center gap-4">

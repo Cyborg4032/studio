@@ -1,4 +1,5 @@
-import type { Resource, Activity, Badge, CommunityGroup, Professional } from "@/lib/types";
+
+import type { Resource, Activity, Badge, CommunityGroup, Professional, User } from "@/lib/types";
 import { Award, Coffee, Zap } from "lucide-react";
 
 export const resources: Resource[] = [
@@ -95,5 +96,48 @@ export const professionals: Professional[] = [
         specialties: ['Career Counseling', 'Life Transitions', 'Mindfulness'],
         bio: 'Priya helps clients find clarity and purpose during major life changes, combining therapy with actionable coaching strategies.',
         imageUrl: 'https://picsum.photos/200/200',
+    }
+];
+
+export const users: User[] = [
+    {
+        id: '1',
+        name: 'Aarav Sharma',
+        email: 'aarav.sharma@example.com',
+        avatarUrl: 'https://picsum.photos/100/100?random=1',
+        joinDate: '2024-07-01',
+        status: 'Active',
+    },
+    {
+        id: '2',
+        name: 'Diya Patel',
+        email: 'diya.patel@example.com',
+        avatarUrl: 'https://picsum.photos/100/100?random=2',
+        joinDate: '2024-07-05',
+        status: 'Active',
+    },
+    {
+        id: '3',
+        name: 'Rohan Kumar',
+        email: 'rohan.kumar@example.com',
+        avatarUrl: 'https://picsum.photos/100/100?random=3',
+        joinDate: '2024-06-20',
+        status: 'Suspended',
+    },
+    {
+        id: '4',
+        name: 'Priya Singh',
+        email: 'priya.singh@example.com',
+        avatarUrl: 'https://picsum.photos/100/100?random=4',
+        joinDate: '2024-07-10',
+        status: 'Active',
+    },
+    {
+        id: '5',
+        name: 'Aditi Gupta',
+        email: 'aditi.gupta@example.com',
+        avatarUrl: 'https://picsum.photos/100/100?random=5',
+        joinDate: '2024-05-15',
+        status: 'Active',
     }
 ];
