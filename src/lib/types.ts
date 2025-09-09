@@ -29,3 +29,20 @@ export type Badge = {
   description: string;
   icon: LucideIcon;
 };
+
+export type CommunityGroup = {
+  id: string;
+  name: string;
+  description: string;
+  memberCount: number;
+  tags: string[];
+};
+
+export type Professional = {
+  id: string;
+  name: string;
+  title: string;
+  specialties: string[];
+  bio: string;
+  imageUrl: string;
+};

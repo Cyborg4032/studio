@@ -12,6 +12,8 @@ import {
   Trophy,
   Library,
   Bot,
+  Users,
+  Briefcase,
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -38,6 +40,8 @@ const navItems: NavItem[] = [
   { title: "Mitra AI Chat", href: "/chat", icon: MessageSquare },
   { title: "Activities", href: "/activities", icon: Trophy },
   { title: "Sleep Tracker", href: "/sleep", icon: BedDouble },
+  { title: "Community", href: "/community", icon: Users },
+  { title: "Professional Care", href: "/professional-care", icon: Briefcase },
   { title: "Resources", href: "/resources", icon: Library },
 ];
 

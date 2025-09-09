@@ -1,4 +1,4 @@
-import type { Resource, Activity, Badge } from "@/lib/types";
+import type { Resource, Activity, Badge, CommunityGroup, Professional } from "@/lib/types";
 import { Award, Coffee, Zap } from "lucide-react";
 
 export const resources: Resource[] = [
@@ -62,4 +62,38 @@ export const badges: Badge[] = [
     { id: 'streak7', name: '7-Day Streak', description: 'You completed your goals for 7 days in a row!', icon: Zap },
     { id: 'journal10', name: 'Journalist', description: 'You have written 10 journal entries.', icon: Award },
     { id: 'mindful', name: 'Mindful Morning', description: 'You started your day with a meditation session.', icon: Coffee },
+];
+
+export const communityGroups: CommunityGroup[] = [
+  { id: '1', name: 'Mumbai Creatives', description: 'A group for artists, writers, and musicians in Mumbai to share and support each other.', memberCount: 128, tags: ['art', 'mumbai', 'creativity'] },
+  { id: '2', name: 'Delhi Tech Burnout Support', description: 'Connect with fellow tech professionals in Delhi dealing with work-related stress.', memberCount: 74, tags: ['tech', 'delhi', 'burnout'] },
+  { id: '3', name: 'Bangalore Student Circle', description: 'A safe space for students in Bangalore to discuss academic pressure and life balance.', memberCount: 203, tags: ['students', 'bangalore', 'university'] },
+  { id: '4', name: 'Kolkata Book Lovers', description: 'Find solace in literature and connect with fellow bookworms in the City of Joy.', memberCount: 95, tags: ['books', 'kolkata', 'reading'] },
+];
+
+export const professionals: Professional[] = [
+    {
+        id: '1',
+        name: 'Dr. Ananya Sharma',
+        title: 'Clinical Psychologist',
+        specialties: ['Anxiety', 'Depression', 'Trauma'],
+        bio: 'Dr. Sharma has over 12 years of experience helping individuals navigate life\'s challenges. She uses a CBT and mindfulness-based approach.',
+        imageUrl: 'https://picsum.photos/200/200',
+    },
+    {
+        id: '2',
+        name: 'Rohan Joshi',
+        title: 'Licensed Counselor',
+        specialties: ['Relationships', 'Stress Management', 'Self-Esteem'],
+        bio: 'Rohan is a compassionate counselor who specializes in helping young adults build healthier relationships and coping skills.',
+        imageUrl: 'https://picsum.photos/200/200',
+    },
+    {
+        id: '3',
+        name: 'Priya Singh',
+        title: 'Therapist & Life Coach',
+        specialties: ['Career Counseling', 'Life Transitions', 'Mindfulness'],
+        bio: 'Priya helps clients find clarity and purpose during major life changes, combining therapy with actionable coaching strategies.',
+        imageUrl: 'https://picsum.photos/200/200',
+    }
 ];
