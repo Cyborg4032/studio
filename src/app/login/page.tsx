@@ -11,7 +11,6 @@ import { useToast } from '@/hooks/use-toast';
 import { BrainCircuit } from 'lucide-react';
 
 export default function LoginPage() {
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -29,9 +28,11 @@ export default function LoginPage() {
         localStorage.setItem('userName', 'Admin');
         localStorage.setItem('userEmail', 'admin@mitra.com');
         router.push('/admin');
-      } else if (name && email && password) {
+      } else if (email && password) {
+        const namePart = email.split('@')[0];
+        const derivedName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
         localStorage.setItem('userRole', 'user');
-        localStorage.setItem('userName', name);
+        localStorage.setItem('userName', derivedName);
         localStorage.setItem('userEmail', email);
         router.push('/dashboard');
       } else {
@@ -63,18 +64,6 @@ export default function LoginPage() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
-            <div className="space-y-2">
-                <Label htmlFor="name">Name</Label>
-                <Input
-                    id="name"
-                    type="text"
-                    placeholder="Your Name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    disabled={isLoading}
-                    required
-                />
-            </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
