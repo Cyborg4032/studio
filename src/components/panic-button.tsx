@@ -18,9 +18,9 @@ export function PanicButton() {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="destructive" className="flex items-center gap-2">
-          <AlertTriangle className="h-4 w-4" />
-          <span>Panic</span>
+        <Button variant="destructive" size="icon" className="rounded-full w-12 h-12 flex items-center justify-center animate-heartbeat">
+          <AlertTriangle className="h-5 w-5" />
+          <span className="sr-only">Panic Button</span>
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
