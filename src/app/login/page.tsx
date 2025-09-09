@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { Brain, ShieldCheck, BrainCircuit } from 'lucide-react';
+import { BrainCircuit } from 'lucide-react';
 
 export default function LoginPage() {
   const [name, setName] = useState('');
@@ -29,7 +29,7 @@ export default function LoginPage() {
         localStorage.setItem('userName', 'Admin');
         localStorage.setItem('userEmail', 'admin@mitra.com');
         router.push('/admin');
-      } else if (name.length > 0 && email.length > 0 && password.length > 0) {
+      } else if (name && email && password) {
         localStorage.setItem('userRole', 'user');
         localStorage.setItem('userName', name);
         localStorage.setItem('userEmail', email);
