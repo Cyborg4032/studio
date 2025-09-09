@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview This file defines a Genkit flow for providing AI chat support for mental health.
@@ -37,6 +38,8 @@ const prompt = ai.definePrompt({
 
   The user will send you a message. Analyze their message in the context of their recent wellness data (mood, journal, sleep, activities) to provide a holistic, empathetic, and personalized response. If the user's data is available, reference it to offer more specific and relevant support.
 
+  VERY IMPORTANT: Your entire response must be in the language specified by the 'language' code (e.g., 'en' for English, 'hi' for Hindi).
+
   User Message: {{{message}}}
   Language: {{{language}}}
 
@@ -65,7 +68,7 @@ const prompt = ai.definePrompt({
   Activity Progress: Completed {{activityProgress.completed}} out of {{activityProgress.total}} daily activities.
   {{/if}}
 
-  Based on all of this information, provide a thoughtful and supportive response:`,
+  Based on all of this information, provide a thoughtful and supportive response in the requested language:`,
 });
 
 const aiChatSupportFlow = ai.defineFlow(

@@ -1,7 +1,8 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Bot, Send, User, Languages } from "lucide-react";
+import { Bot, Send, User, Languages, Mic, MicOff } from "lucide-react";
 import { aiChatSupport } from "@/ai/flows/provide-ai-chat-support";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,6 +25,13 @@ type Message = {
   content: string;
 };
 
+// Extend the Window interface to include webkitSpeechRecognition
+declare global {
+  interface Window {
+    webkitSpeechRecognition: any;
+  }
+}
+
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -33,8 +41,10 @@ export default function ChatPage() {
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [language, setLanguage] = useState("en");
+  const [isRecording, setIsRecording] = useState(false);
+  const [language, setLanguage] = useState("en-IN");
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<any>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -46,7 +56,53 @@ export default function ChatPage() {
     }
   }, [messages]);
 
-  // Mock data fetching from localStorage for demonstration
+   useEffect(() => {
+    // Initialize speech recognition
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      recognitionRef.current = new SpeechRecognition();
+      recognitionRef.current.continuous = false;
+      recognitionRef.current.interimResults = false;
+      recognitionRef.current.lang = language;
+
+      recognitionRef.current.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        setInput(transcript);
+        setIsRecording(false);
+         toast({ title: "Finished recording." });
+      };
+
+      recognitionRef.current.onerror = (event: any) => {
+        console.error("Speech recognition error", event.error);
+        toast({ title: "Voice recognition error", description: event.error, variant: "destructive" });
+        setIsRecording(false);
+      };
+      
+      recognitionRef.current.onend = () => {
+        setIsRecording(false);
+      };
+      
+    }
+  }, [language, toast]);
+
+  const handleToggleRecording = () => {
+    if (!recognitionRef.current) {
+      toast({ title: "Voice recognition not supported", description: "Your browser doesn't support this feature.", variant: "destructive" });
+      return;
+    }
+
+    if (isRecording) {
+      recognitionRef.current.stop();
+      setIsRecording(false);
+      toast({ title: "Recording stopped." });
+    } else {
+      recognitionRef.current.lang = language;
+      recognitionRef.current.start();
+      setIsRecording(true);
+      toast({ title: "Listening..." });
+    }
+  };
+
   const getMockWellnessData = () => {
     // In a real app, this would come from a state management solution or API call
     const moodHistory = JSON.parse(localStorage.getItem('moodData') || '[]');
@@ -72,9 +128,10 @@ export default function ChatPage() {
 
     try {
       const wellnessData = getMockWellnessData();
+      const langCode = language.split('-')[0];
       const { response } = await aiChatSupport({ 
         message: input, 
-        language,
+        language: langCode,
         ...wellnessData
       });
       const assistantMessage: Message = { role: "assistant", content: response };
@@ -103,12 +160,12 @@ export default function ChatPage() {
                     <SelectValue placeholder="Language" />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="en">English</SelectItem>
-                    <SelectItem value="hi">Hindi</SelectItem>
-                    <SelectItem value="es">Spanish</SelectItem>
-                    <SelectItem value="bn">Bengali</SelectItem>
-                    <SelectItem value="ta">Tamil</SelectItem>
-                    <SelectItem value="mr">Marathi</SelectItem>
+                    <SelectItem value="en-IN">English</SelectItem>
+                    <SelectItem value="hi-IN">Hindi</SelectItem>
+                    <SelectItem value="es-ES">Spanish</SelectItem>
+                    <SelectItem value="bn-IN">Bengali</SelectItem>
+                    <SelectItem value="ta-IN">Tamil</SelectItem>
+                    <SelectItem value="mr-IN">Marathi</SelectItem>
                 </SelectContent>
                 </Select>
             </div>
@@ -167,10 +224,20 @@ export default function ChatPage() {
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your message..."
+          placeholder={isRecording ? "Listening..." : "Type or speak your message..."}
           disabled={isLoading}
           autoComplete="off"
         />
+        <Button
+          type="button"
+          variant={isRecording ? "destructive" : "outline"}
+          size="icon"
+          onClick={handleToggleRecording}
+          disabled={isLoading}
+        >
+          {isRecording ? <MicOff /> : <Mic />}
+          <span className="sr-only">{isRecording ? "Stop recording" : "Start recording"}</span>
+        </Button>
         <Button type="submit" disabled={isLoading || !input.trim()}>
           <Send className="w-4 h-4" />
           <span className="sr-only">Send</span>
