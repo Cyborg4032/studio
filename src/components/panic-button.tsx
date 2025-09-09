@@ -1,7 +1,8 @@
 
 "use client"
 
-import { AlertTriangle, Phone, Bot, Search } from "lucide-react"
+import { useState, useEffect } from "react";
+import { AlertTriangle, Phone, Bot, MessageSquare } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 import {
@@ -19,6 +20,23 @@ import { Button } from "@/components/ui/button"
 
 export function PanicButton() {
   const router = useRouter();
+  const [isOnline, setIsOnline] = useState(true);
+
+  useEffect(() => {
+    // Check network status on mount and listen for changes
+    const updateOnlineStatus = () => {
+      setIsOnline(navigator.onLine);
+    };
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus(); // Set initial status
+
+    return () => {
+      window.removeEventListener('online', updateOnlineStatus);
+      window.removeEventListener('offline', updateOnlineStatus);
+    };
+  }, []);
+
 
   const handleChat = () => {
     router.push('/chat');
@@ -27,41 +45,40 @@ export function PanicButton() {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="destructive" className="relative h-12 w-12 rounded-full p-0">
-            <div className="absolute inset-0 rounded-full bg-destructive/50 animate-pulse"></div>
-            <div className="relative flex items-center justify-center h-full w-full bg-destructive rounded-full">
-                <AlertTriangle className="h-6 w-6 text-destructive-foreground" />
-            </div>
-            <span className="sr-only">Panic Button</span>
+        <Button variant="destructive" className="fixed bottom-6 right-6 h-16 w-auto px-6 rounded-full shadow-2xl z-50 animate-heartbeat">
+            <AlertTriangle className="h-6 w-6 mr-3" />
+            <span className="font-bold text-lg">Need Help?</span>
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you sure you need urgent help?</AlertDialogTitle>
+          <AlertDialogTitle>Are you in a crisis?</AlertDialogTitle>
           <AlertDialogDescription>
-            If you are in a crisis or any other person may be in danger, please use these resources to get immediate help.
+            Help is available. Please choose an option below to get support immediately. Your safety is most important.
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4">
+            {!isOnline && (
+                 <div className="rounded-lg border bg-destructive/10 text-destructive-foreground p-4 flex flex-col items-center justify-center text-center">
+                    <MessageSquare className="w-8 h-8 mb-2 text-destructive"/>
+                    <h3 className="font-semibold">You are Offline - Send SMS</h3>
+                    <p className="text-sm text-destructive/80">Tap to send an SMS to a crisis line.</p>
+                </div>
+            )}
             <a href="tel:1800-599-0019" className="block">
                  <div className="h-full rounded-lg border bg-card text-card-foreground p-4 flex flex-col items-center justify-center text-center hover:bg-accent transition-colors">
                     <Phone className="w-8 h-8 mb-2 text-primary"/>
-                    <h3 className="font-semibold">Call Helpline</h3>
+                    <h3 className="font-semibold">Call Helpline (24x7)</h3>
                     <p className="text-sm text-muted-foreground">KIRAN (Govt. of India)</p>
                 </div>
             </a>
-            <AlertDialogAction onClick={handleChat} asChild>
-                 <div className="h-full rounded-lg border bg-card text-card-foreground p-4 flex flex-col items-center justify-center text-center hover:bg-accent transition-colors cursor-pointer">
+            <AlertDialogAction onClick={handleChat} asChild disabled={!isOnline}>
+                 <div className="h-full rounded-lg border bg-card text-card-foreground p-4 flex flex-col items-center justify-center text-center hover:bg-accent transition-colors cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed">
                     <Bot className="w-8 h-8 mb-2 text-primary"/>
-                    <h3 className="font-semibold">Chat with AI</h3>
-                    <p className="text-sm text-muted-foreground">Get instant support</p>
+                    <h3 className="font-semibold">Chat with Mitra AI</h3>
+                    <p className="text-sm text-muted-foreground">Get instant calming support</p>
                 </div>
             </AlertDialogAction>
-             <div className="h-full rounded-lg border bg-card text-card-foreground p-4 flex flex-col items-center justify-center text-center hover:bg-accent transition-colors opacity-50 cursor-not-allowed col-span-full">
-                <Search className="w-8 h-8 mb-2 text-primary"/>
-                <h3 className="font-semibold">Find Local Resources</h3>
-                <p className="text-sm text-muted-foreground">(Coming Soon)</p>
-            </div>
         </div>
         <AlertDialogFooter>
           <AlertDialogCancel>Close</AlertDialogCancel>
