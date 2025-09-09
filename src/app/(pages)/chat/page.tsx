@@ -150,7 +150,7 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-8rem)]">
+    <div className="flex flex-col h-[calc(100vh-8rem)] pb-20">
         <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-bold font-headline">Chat with Mitra AI</h2>
             <div className="flex items-center gap-2">
@@ -162,7 +162,6 @@ export default function ChatPage() {
                 <SelectContent>
                     <SelectItem value="en-IN">English</SelectItem>
                     <SelectItem value="hi-IN">Hindi</SelectItem>
-                    <SelectItem value="es-ES">Spanish</SelectItem>
                     <SelectItem value="bn-IN">Bengali</SelectItem>
                     <SelectItem value="ta-IN">Tamil</SelectItem>
                     <SelectItem value="mr-IN">Marathi</SelectItem>
