@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Line, LineChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tooltip } from 'recharts';
+import { Line, LineChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tooltip, Area, AreaChart } from 'recharts';
 import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 import { format } from 'date-fns';
 import Image from 'next/image';
@@ -22,9 +22,9 @@ const initialSleepData = [
 ];
 
 const meditations = [
-    { title: 'Deep Sleep Relaxation', duration: '15 min', imageUrl: 'https://picsum.photos/300/200', dataAiHint: 'night sky' },
-    { title: 'Mindful Body Scan', duration: '10 min', imageUrl: 'https://picsum.photos/300/200', dataAiHint: 'peaceful forest' },
-    { title: 'Calming Breathwork', duration: '5 min', imageUrl: 'https://picsum.photos/300/200', dataAiHint: 'ocean waves' },
+    { title: 'Deep Sleep Relaxation', duration: '15 min', imageUrl: 'https://picsum.photos/300/200', dataAiHint: 'abstract waves' },
+    { title: 'Mindful Body Scan', duration: '10 min', imageUrl: 'https://picsum.photos/300/200', dataAiHint: 'serene mind' },
+    { title: 'Calming Breathwork', duration: '5 min', imageUrl: 'https://picsum.photos/300/200', dataAiHint: 'calm focus' },
 ]
 
 export default function SleepPage() {
@@ -73,13 +73,19 @@ export default function SleepPage() {
           <CardContent>
             <ChartContainer config={chartConfig} className="h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={chartData} margin={{ top: 5, right: 20, left: -20, bottom: 5 }}>
+                <AreaChart data={chartData} margin={{ top: 5, right: 20, left: -20, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false}/>
                   <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={10} />
                   <YAxis unit="h" tickLine={false} axisLine={false}/>
                   <Tooltip content={<ChartTooltipContent />} />
-                  <Line type="monotone" dataKey="hours" stroke={chartConfig.hours.color} strokeWidth={2} dot={{ r: 4, fill: chartConfig.hours.color }} />
-                </LineChart>
+                  <defs>
+                    <linearGradient id="fillHours" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0.1}/>
+                    </linearGradient>
+                  </defs>
+                  <Area type="monotone" dataKey="hours" stroke={'hsl(var(--primary))'} strokeWidth={2} fill="url(#fillHours)" />
+                </AreaChart>
               </ResponsiveContainer>
             </ChartContainer>
           </CardContent>

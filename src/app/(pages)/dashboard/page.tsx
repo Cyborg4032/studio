@@ -70,8 +70,8 @@ export default function DashboardPage() {
         </div>
         <Image
           src="https://picsum.photos/600/400"
-          alt="Calm scenery"
-          data-ai-hint="calm abstract"
+          alt="Abstract representation of a calm mind"
+          data-ai-hint="mental wellness"
           width={250}
           height={250}
           className="rounded-full object-cover aspect-square mt-6 md:mt-0 md:absolute md:right-8 md:top-1/2 md:-translate-y-1/2 opacity-30 dark:opacity-20"
@@ -105,8 +105,8 @@ export default function DashboardPage() {
                         </CardHeader>
                         <CardContent className="flex-grow flex items-end">
                             <Button asChild className="w-full">
-                            <Link href={card.href}>
-                                {card.cta} <ArrowRight className="ml-2" />
+                            <Link href="/dashboard" className="flex items-center justify-center">
+                                {card.cta} <ArrowRight className="ml-2 w-4 h-4" />
                             </Link>
                             </Button>
                         </CardContent>
@@ -127,15 +127,19 @@ export default function DashboardPage() {
             <CardDescription>A quick look at your recent entries.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-             <div className="flex items-center gap-4 p-3 rounded-md bg-muted/50">
-                <Heart className="text-red-500 w-5 h-5"/>
+             <div className="flex items-center gap-4 p-3 rounded-md bg-muted/50 transition-colors hover:bg-muted">
+                <div className="p-2 bg-red-500/10 rounded-full">
+                    <Heart className="text-red-500 w-5 h-5"/>
+                </div>
                 <div>
                     <p className="font-medium">Mood Logged: Feeling Good</p>
                     <p className="text-sm text-muted-foreground">Yesterday</p>
                 </div>
              </div>
-             <div className="flex items-center gap-4 p-3 rounded-md bg-muted/50">
-                <BrainCircuit className="text-blue-500 w-5 h-5"/>
+             <div className="flex items-center gap-4 p-3 rounded-md bg-muted/50 transition-colors hover:bg-muted">
+                <div className="p-2 bg-blue-500/10 rounded-full">
+                    <BrainCircuit className="text-blue-500 w-5 h-5"/>
+                </div>
                 <div>
                     <p className="font-medium">AI Reflection Received</p>
                     <p className="text-sm text-muted-foreground">2 days ago</p>

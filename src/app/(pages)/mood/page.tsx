@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Frown, Meh, Smile, Laugh, SmilePlus } from 'lucide-react';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tooltip } from 'recharts';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell } from 'recharts';
 import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 import { format } from 'date-fns';
 
@@ -122,7 +122,7 @@ export default function MoodPage() {
                   <YAxis
                     domain={[0, 5]}
                     ticks={[1, 2, 3, 4, 5]}
-                    tickFormatter={(value) => moodOptions.find(o => o.level === value)?.label || ''}
+                    tickFormatter={(value) => moodOptions.find(o => o.level === value)?.icon ? '' : ''}
                     tickLine={false}
                     axisLine={false}
                   />
@@ -138,7 +138,11 @@ export default function MoodPage() {
                       labelFormatter={(label) => `On ${label}`}
                      />}
                   />
-                  <Bar dataKey="mood" radius={8} />
+                  <Bar dataKey="mood" radius={8}>
+                     {chartData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.fill} />
+                    ))}
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </ChartContainer>
