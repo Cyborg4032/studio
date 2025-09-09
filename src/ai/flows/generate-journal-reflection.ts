@@ -45,6 +45,7 @@ const prompt = ai.definePrompt({
   name: 'generateJournalReflectionPrompt',
   input: {schema: GenerateJournalReflectionInputSchema},
   output: {schema: GenerateJournalReflectionOutputSchema},
+  model: googleAI.model("gemini-1.5-flash-latest"),
   prompt: `You are a mental health expert providing reflections on journal entries.
 
   Analyze the following journal entry for sentiment and provide a thoughtful reflection.
