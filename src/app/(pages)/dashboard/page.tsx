@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Card,
@@ -80,16 +82,25 @@ const ProgressRing = ({ percentage, label, color }: { percentage: number; label:
 };
 
 export default function DashboardPage() {
+    const [userName, setUserName] = useState("User");
+    
+    useEffect(() => {
+        const storedName = localStorage.getItem("userName");
+        if (storedName) {
+            setUserName(storedName);
+        }
+    }, []);
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-4">
         <Avatar className="w-12 h-12">
             <AvatarImage src="https://picsum.photos/100/100" data-ai-hint="user avatar"/>
-            <AvatarFallback>U</AvatarFallback>
+            <AvatarFallback>{userName.charAt(0)}</AvatarFallback>
         </Avatar>
         <div>
             <h1 className="text-2xl font-bold font-headline text-foreground/90">
-                Welcome back, User 👋
+                Welcome back, {userName} 👋
             </h1>
             <p className="text-md text-muted-foreground">Let's make today a good day.</p>
         </div>

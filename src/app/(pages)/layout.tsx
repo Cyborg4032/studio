@@ -65,9 +65,20 @@ const AppLogo = () => (
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [userName, setUserName] = React.useState("User");
+  const [userEmail, setUserEmail] = React.useState("user@email.com");
+
+  React.useEffect(() => {
+    const storedName = localStorage.getItem("userName");
+    const storedEmail = localStorage.getItem("userEmail");
+    if (storedName) setUserName(storedName);
+    if (storedEmail) setUserEmail(storedEmail);
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem('userRole');
+    localStorage.removeItem('userName');
+    localStorage.removeItem('userEmail');
     router.push('/login');
   }
 
@@ -114,11 +125,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                  <div className="flex items-center gap-3 px-2 py-2">
                     <Avatar className="w-8 h-8">
                         <AvatarImage src="https://picsum.photos/100/100" data-ai-hint="user avatar"/>
-                        <AvatarFallback>U</AvatarFallback>
+                        <AvatarFallback>{userName.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-sidebar-foreground">User</span>
-                        <span className="text-xs text-muted-foreground">user@email.com</span>
+                        <span className="text-sm font-semibold text-sidebar-foreground">{userName}</span>
+                        <span className="text-xs text-muted-foreground">{userEmail}</span>
                     </div>
                  </div>
              </SidebarMenuItem>

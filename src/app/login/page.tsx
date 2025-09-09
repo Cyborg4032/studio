@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Brain, ShieldCheck, BrainCircuit } from 'lucide-react';
 
 export default function LoginPage() {
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -25,14 +26,18 @@ export default function LoginPage() {
     setTimeout(() => {
       if (email === 'admin@mitra.com' && password === 'adminpass') {
         localStorage.setItem('userRole', 'admin');
+        localStorage.setItem('userName', 'Admin');
+        localStorage.setItem('userEmail', 'admin@mitra.com');
         router.push('/admin');
-      } else if (email.length > 0 && password.length > 0) {
+      } else if (name.length > 0 && email.length > 0 && password.length > 0) {
         localStorage.setItem('userRole', 'user');
+        localStorage.setItem('userName', name);
+        localStorage.setItem('userEmail', email);
         router.push('/dashboard');
       } else {
         toast({
           title: "Login Failed",
-          description: "Please check your email and password.",
+          description: "Please fill in all fields.",
           variant: "destructive",
         });
       }
@@ -58,6 +63,18 @@ export default function LoginPage() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
+            <div className="space-y-2">
+                <Label htmlFor="name">Name</Label>
+                <Input
+                    id="name"
+                    type="text"
+                    placeholder="Your Name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    disabled={isLoading}
+                    required
+                />
+            </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
