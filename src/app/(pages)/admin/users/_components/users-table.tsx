@@ -34,18 +34,18 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { User } from "@/lib/types"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { MoreHorizontal, ArrowUpDown } from "lucide-react"
+import { MoreHorizontal, ArrowUpDown, UserCircle } from "lucide-react"
 
 export const columns: ColumnDef<User>[] = [
   {
-    accessorKey: "name",
+    accessorKey: "id",
     header: ({ column }) => {
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Name
+          User ID
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       )
@@ -54,14 +54,10 @@ export const columns: ColumnDef<User>[] = [
       const user = row.original
       return (
         <div className="flex items-center gap-3">
-          <Avatar>
-            <AvatarImage src={user.avatarUrl} data-ai-hint="user avatar"/>
-            <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+           <Avatar className="bg-muted">
+            <AvatarFallback><UserCircle/></AvatarFallback>
           </Avatar>
-          <div>
-            <div className="font-medium">{user.name}</div>
-            <div className="text-sm text-muted-foreground">{user.email}</div>
-          </div>
+          <div className="font-mono text-sm">user_{user.id}</div>
         </div>
       )
     },
@@ -141,10 +137,10 @@ export function UsersTable<TData>({
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
-          placeholder="Filter by name..."
-          value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
+          placeholder="Filter by User ID..."
+          value={(table.getColumn("id")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
-            table.getColumn("name")?.setFilterValue(event.target.value)
+            table.getColumn("id")?.setFilterValue(event.target.value)
           }
           className="max-w-sm"
         />
@@ -168,7 +164,7 @@ export function UsersTable<TData>({
                       column.toggleVisibility(!!value)
                     }
                   >
-                    {column.id}
+                    {column.id === 'id' ? 'User ID' : column.id}
                   </DropdownMenuCheckboxItem>
                 )
               })}
