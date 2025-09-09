@@ -1,5 +1,6 @@
 
 import type { LucideIcon } from "lucide-react";
+import type { GenerateJournalReflectionOutput } from "@/ai/flows/generate-journal-reflection";
 
 export type NavItem = {
   title: string;
@@ -56,3 +57,12 @@ export type User = {
   joinDate: string;
   status: 'Active' | 'Suspended';
 };
+
+export type JournalEntry = {
+    id: string;
+    date: string;
+    text: string;
+    reflection: GenerateJournalReflectionOutput | null;
+}
+
+    
