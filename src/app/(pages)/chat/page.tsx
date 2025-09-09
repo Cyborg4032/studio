@@ -87,6 +87,7 @@ export default function ChatPage() {
                     <SelectItem value="es">Spanish</SelectItem>
                     <SelectItem value="bn">Bengali</SelectItem>
                     <SelectItem value="ta">Tamil</SelectItem>
+                    <SelectItem value="mr">Marathi</SelectItem>
                 </SelectContent>
                 </Select>
             </div>

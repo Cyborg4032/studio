@@ -13,7 +13,7 @@
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
     
-    --primary: 151 61% 51%; /* A calming, vibrant green */
+    --primary: 251 61% 51%; /* A calming, vibrant purple */
     --primary-foreground: 210 40% 98%;
     
     --secondary: 217.2 32.6% 17.5%;
@@ -30,7 +30,7 @@
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 151 61% 51%;
+    --ring: 251 61% 51%;
 
     --radius: 0.8rem;
 
@@ -42,7 +42,7 @@
 
     --sidebar-background: 225 30% 9%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 151 61% 51%;
+    --sidebar-primary: 251 61% 51%;
     --sidebar-primary-foreground: 142.1 70.2% 96.3%;
     --sidebar-accent: 217.2 32.6% 20.5%;
     --sidebar-accent-foreground: 210 40% 98%;
@@ -60,7 +60,7 @@
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
     
-    --primary: 151 61% 51%;
+    --primary: 251 61% 51%;
     --primary-foreground: 210 40% 98%;
     
     --secondary: 217.2 32.6% 17.5%;
@@ -77,11 +77,11 @@
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 151 61% 51%;
+    --ring: 251 61% 51%;
     
     --sidebar-background: 225 30% 9%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 151 61% 51%;
+    --sidebar-primary: 251 61% 51%;
     --sidebar-primary-foreground: 142.1 70.2% 96.3%;
     --sidebar-accent: 217.2 32.6% 20.5%;
     --sidebar-accent-foreground: 210 40% 98%;
@@ -115,10 +115,10 @@
 
 @layer utilities {
     .bg-gradient-primary {
-        @apply bg-gradient-to-br from-green-400 to-cyan-400;
+        @apply bg-gradient-to-br from-purple-500 to-blue-500;
     }
     .text-gradient-primary {
-        @apply bg-gradient-to-br from-green-300 to-cyan-300 bg-clip-text text-transparent;
+        @apply bg-gradient-to-br from-purple-400 to-blue-400 bg-clip-text text-transparent;
     }
     .bg-grid-pattern {
       background-image:

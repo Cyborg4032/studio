@@ -31,9 +31,9 @@ export function PanicButton() {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="space-y-4 text-sm">
-          <div className="font-semibold">KIRAN Mental Health Helpline:</div>
+          <div className="font-semibold">KIRAN Mental Health Helpline (Govt. of India):</div>
           <p>
-            A 24/7 helpline for mental health support.
+            A 24/7 helpline providing support for anxiety, stress, depression, suicidal thoughts and other mental health concerns.
           </p>
           <p>
             Phone: <a href="tel:1800-599-0019" className="text-primary underline">1800-599-0019</a>
