@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast";
+import { initialActivities } from "@/lib/data";
 
 
 type Message = {
@@ -45,6 +46,21 @@ export default function ChatPage() {
     }
   }, [messages]);
 
+  // Mock data fetching from localStorage for demonstration
+  const getMockWellnessData = () => {
+    // In a real app, this would come from a state management solution or API call
+    const moodHistory = JSON.parse(localStorage.getItem('moodData') || '[]');
+    const journalHistory = JSON.parse(localStorage.getItem('journalEntries') || '[]');
+    const sleepHistory = JSON.parse(localStorage.getItem('sleepData') || '[]');
+    const activities = JSON.parse(localStorage.getItem('activities') || JSON.stringify(initialActivities));
+    const activityProgress = {
+      completed: activities.filter((a: any) => a.completed).length,
+      total: activities.length,
+    };
+    
+    return { moodHistory, journalHistory, sleepHistory, activityProgress };
+  }
+
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim()) return;
@@ -55,7 +71,12 @@ export default function ChatPage() {
     setIsLoading(true);
 
     try {
-      const { response } = await aiChatSupport({ message: input, language });
+      const wellnessData = getMockWellnessData();
+      const { response } = await aiChatSupport({ 
+        message: input, 
+        language,
+        ...wellnessData
+      });
       const assistantMessage: Message = { role: "assistant", content: response };
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (error) {
