@@ -3,92 +3,96 @@
 @tailwind utilities;
 
 @layer base {
+
   :root {
-    --background: 210 40% 98%;
-    --foreground: 215 28% 17%;
-
-    --card: 210 40% 100%;
-    --card-foreground: 215 28% 17%;
-
-    --popover: 210 40% 100%;
-    --popover-foreground: 215 28% 17%;
-
-    --primary: 217 91% 60%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 217 91% 60%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215 25% 65%;
-
-    --accent: 210 40% 94.1%;
-    --accent-foreground: 217 91% 60%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 217 91% 60%;
-
+    --background: 210 70% 95%; /* very light blue background */
+    --foreground: 215 20% 20%; /* soft dark text */
+  
+    --card: 0 0% 100%; /* white cards */
+    --card-foreground: 215 20% 20%;
+  
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 20% 20%;
+  
+    --primary: 210 70% 75%; /* light pastel blue */
+    --primary-foreground: 215 20% 15%; /* readable dark text */
+  
+    --secondary: 180 40% 85%; /* soft teal for balance */
+    --secondary-foreground: 215 20% 15%;
+  
+    --muted: 210 40% 96%; /* subtle light background */
+    --muted-foreground: 215 15% 45%; /* muted text */
+  
+    --accent: 20 80% 75%; /* soft peach accent */
+    --accent-foreground: 215 20% 15%;
+  
+    --destructive: 0 70% 65%; /* softer red for alerts */
+    --destructive-foreground: 0 0% 100%;
+  
+    --border: 210 30% 90%;
+    --input: 210 30% 90%;
+    --ring: 210 70% 75%;
+  
     --radius: 0.8rem;
-
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 275 58% 55%;
-    --chart-5: 200 87% 67%;
-    
-    --sidebar-background: 220 15% 96%;
-    --sidebar-foreground: 222.2 84% 4.9%;
-    --sidebar-primary: 251 61% 51%;
+  
+    --chart-1: 210 70% 75%; /* blue */
+    --chart-2: 180 40% 65%; /* teal */
+    --chart-3: 20 80% 75%;  /* peach */
+    --chart-4: 275 50% 65%; /* lavender */
+    --chart-5: 140 30% 45%; /* earthy green */
+  
+    --sidebar-background: 210 60% 97%; /* light blue tint */
+    --sidebar-foreground: 215 20% 20%;
+    --sidebar-primary: 210 70% 75%; /* pastel blue */
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 40% 92%;
-    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
-    --sidebar-border: 214.3 31.8% 91.4%;
-    --sidebar-ring: 222.2 84% 4.9%;
+    --sidebar-accent: 180 40% 90%; /* soft teal */
+    --sidebar-accent-foreground: 215 20% 20%;
+    --sidebar-border: 210 30% 90%;
+    --sidebar-ring: 210 70% 75%;
   }
 
   .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-
-    --primary: 210 20% 98%;
-    --primary-foreground: 220 14.3% 9.8%;
-    
-    --secondary: 220 14.3% 9.8%;
-    --secondary-foreground: 210 20% 98%;
-
-    --muted: 220 14.3% 9.8%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-
-    --destructive: 0 62.8% 50.6%;
-    --destructive-foreground: 210 20% 98%;
-
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 216 12.2% 83.9%;
-    
-    --sidebar-background: 225 30% 9%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 251 61% 51%;
-    --sidebar-primary-foreground: 142.1 70.2% 96.3%;
-    --sidebar-accent: 217.2 32.6% 20.5%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217.2 32.6% 17.5%;
-    --sidebar-ring: 142.1 70.2% 46.3%;
+    --background: 220 25% 15%; /* soft deep navy, not pure black */
+    --foreground: 210 20% 92%; /* gentle off-white text */
+  
+    --card: 220 20% 18%; /* slightly lighter navy for cards */
+    --card-foreground: 210 20% 92%;
+  
+    --popover: 220 20% 18%;
+    --popover-foreground: 210 20% 92%;
+  
+    --primary: 210 50% 70%; /* calming light blue */
+    --primary-foreground: 220 25% 15%;
+  
+    --secondary: 180 35% 65%; /* teal for balance */
+    --secondary-foreground: 220 25% 15%;
+  
+    --muted: 220 15% 25%; /* muted navy-grey */
+    --muted-foreground: 210 15% 75%; /* softer muted text */
+  
+    --accent: 25 70% 70%; /* soft peach for warmth */
+    --accent-foreground: 220 25% 15%;
+  
+    --destructive: 0 65% 58%; /* toned-down red, not aggressive */
+    --destructive-foreground: 210 20% 92%;
+  
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 210 50% 70%; /* highlight in soft blue */
+  
+    --sidebar-background: 220 20% 12%; /* navy sidebar */
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 250 60% 70%; /* soft purple highlight */
+    --sidebar-primary-foreground: 220 25% 15%;
+    --sidebar-accent: 220 15% 25%; /* gentle hover background */
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 210 50% 70%;
+  
+    --radius: 0.8rem;
   }
 }
+
 
 @layer base {
   * {
